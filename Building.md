@@ -33,3 +33,36 @@ At the time of writing, the latest version of Boost is old enough to not include
 ./bootstrap.sh --with-libraries=json
 sudo ./b2 install
 ```
+
+# On Raspberry Pi (Debian)
+*I'm filling these as I go...*
+## Updating
+Before proceeding, make sure all packages are up-to-date
+```
+sudo apt-get update
+sudo apt-get full-upgrade
+```
+and reboot if needed
+## Ensure there is enough memory
+Make sure the Raspberry Pi has enough memory available, preferably more than 1GB because anything less is likely to cause building to fail later.
+```
+free -m
+```
+### Create a swapfile
+- Disable the existing swapfile
+  ```
+  sudo dphys-swapfile swapoff
+  ```
+- Edit the configuration file
+  ```
+  sudo nano /etc/dphys-swapfile
+  ```
+  then find `CONF_SWAPSIZE=100` and replace it with a large enough amount (in MBs). 2048 should be more than enough
+- Finally, recreate the swapfile and reboot for changes to take effect
+  ```
+  sudo dphys-swapfile setup
+  sudo dphys-swapfile swapon
+  sudo reboot
+  ```
+
+MORE TBA...
