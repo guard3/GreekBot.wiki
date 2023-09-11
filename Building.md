@@ -7,18 +7,17 @@ The following compilers are **not** supported:
 - GCC (Initializer list bug)
 - Apple Clang (no support for C++20 coroutines)
 # On Windows
-TBA
+The easiest way to install dependencies on **Windows** is with [vcpkg](https://vcpkg.io/en/)
 # On macOS
-The easiest way to install dependencies in **macOS** is with [Homebrew](https://brew.sh)
+The easiest way to install dependencies on **macOS** is with [Homebrew](https://brew.sh)
 ```
-brew install boost
-brew install openssl
-brew install sqlite3
+brew install boost openssl sqlite3 fmt
 ```
 **Apple Clang** and **gcc** are __*not*__ supported, so to compile use **LLVM Clang**
 ```
 brew install llvm
 ```
+At the time or writing, Clang 16 is the latest available version, but Boost/ASIO won't compile with it since it introduced a function overload ambiguity bug in C++20 mode.
 # On Raspberry Pi
 Because **GreekBot** uses new C++ features and libraries, it is recommended to use **Ubuntu** whose packages are more up-to-date. Debian based distros are likely to offer older versions of packages that are incompatible with GreekBot and make building more difficult.
 
